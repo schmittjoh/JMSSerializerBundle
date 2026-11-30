@@ -14,8 +14,8 @@ final class RunsListener
     public function saveRunInfo(Event $event)
     {
         $context = $event->getContext();
-        if (!isset($this->runs[$context->getDirection()][spl_object_hash($context)])) {
-            $this->runs[$context->getDirection()][spl_object_hash($context)] = [
+        if (!isset($this->runs[$context->getDirection()][spl_object_id($context)])) {
+            $this->runs[$context->getDirection()][spl_object_id($context)] = [
                 'type' => $event->getType()
             ];
         }
