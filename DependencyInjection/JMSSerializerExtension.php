@@ -91,11 +91,7 @@ final class JMSSerializerExtension extends Extension
         $metadataDrivers[] = new Reference('jms_serializer.metadata.xml_driver');
 
         // The combined annotation/attribute driver is available if `doctrine/annotations` is installed or when running PHP 8
-        if (interface_exists(Reader::class) || PHP_VERSION_ID >= 80000) {
-            $metadataDrivers[] = new Reference('jms_serializer.metadata.annotation_or_attribute_driver');
-        } else {
-            $container->removeDefinition('jms_serializer.metadata.annotation_or_attribute_driver');
-        }
+		$metadataDrivers[] = new Reference('jms_serializer.metadata.annotation_or_attribute_driver');
 
         // The null driver is always available
         $metadataDrivers[] = new Reference('jms_serializer.metadata.null_driver');
@@ -267,8 +263,8 @@ final class JMSSerializerExtension extends Extension
             $container->removeDefinition('jms_serializer.enum_subscriber');
         }
 
-        // enable the default value property reader on php 8.0+
-        if (PHP_VERSION_ID >= 80000 && $config['default_value_property_reader_support']) {
+
+        if ($config['default_value_property_reader_support']) {
             $container->getDefinition('jms_serializer.metadata.default_value_property_driver')
                 ->setDecoratedService('jms_serializer.metadata_driver')
                 ->setPublic(false);

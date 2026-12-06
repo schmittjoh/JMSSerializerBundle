@@ -578,10 +578,6 @@ class JMSSerializerExtensionTest extends TestCase
 
     public function testEnumSupportCanBeEnabled()
     {
-        if (PHP_VERSION_ID < 80100) {
-            $this->markTestSkipped('Enum is available only on PHP 8.1+');
-        }
-
         $container = $this->getContainerForConfig([
             ['enum_support' => true],
         ]);
@@ -596,10 +592,6 @@ class JMSSerializerExtensionTest extends TestCase
 
     public function testEnumSupportIsDisabledByDefault()
     {
-        if (PHP_VERSION_ID < 80100) {
-            $this->markTestSkipped('Enum is available only on PHP 8.1+');
-        }
-
         $container = $this->getContainerForConfig([[]]);
         $serializer = $container->get('jms_serializer');
 
@@ -780,10 +772,6 @@ class JMSSerializerExtensionTest extends TestCase
 
     public function testDefaultValuePropertyDriverCanBeEnabled()
     {
-        if (PHP_VERSION_ID < 80000) {
-            $this->markTestSkipped(sprintf('%s requires PHP 8.0', __METHOD__));
-        }
-
         if (!class_exists(DefaultValuePropertyDriver::class)) {
             $this->markTestSkipped(sprintf('%s requires %s', __METHOD__, DefaultValuePropertyDriver::class));
         }
@@ -806,10 +794,6 @@ class JMSSerializerExtensionTest extends TestCase
 
     public function testDefaultValuePropertyDriverIsDisabledByDefault()
     {
-        if (PHP_VERSION_ID < 80000) {
-            $this->markTestSkipped(sprintf('%s requires PHP 8.0', __METHOD__));
-        }
-
         $container = $this->getContainerForConfig([[]]);
 
         $serializer = $container->get('jms_serializer');
