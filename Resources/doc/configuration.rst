@@ -97,7 +97,7 @@ A functions provider for the Symfony Expression Language might look something as
 
     class MyFunctionProvider implements ExpressionFunctionProviderInterface
     {
-        public function getFunctions()
+        public function getFunctions(): array
         {
             return [
                 new ExpressionFunction('str_rot13', function ($arg) {
