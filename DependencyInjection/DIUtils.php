@@ -155,10 +155,8 @@ final class DIUtils
 
         $calls = [];
         foreach ($parentDef->getMethodCalls() as $call) {
-            $calls[] = [
-                $call[0],
-                self::handleArgs($call[1], $container, $instance),
-            ];
+            $call[1] = self::handleArgs($call[1], $container, $instance);
+            $calls[] = $call;
         }
 
         $newDef->setMethodCalls($calls);
