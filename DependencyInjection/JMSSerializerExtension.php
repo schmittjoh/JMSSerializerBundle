@@ -129,6 +129,11 @@ final class JMSSerializerExtension extends Extension
         $container->getDefinition('jms_serializer.array_collection_handler')
             ->replaceArgument(0, $config['handlers']['array_collection']['initialize_excluded']);
 
+        if (isset($config['handlers']['array_collection']['manager_registry'])) {
+            $container->getDefinition('jms_serializer.array_collection_handler')
+                ->setArgument(1, new Reference($config['handlers']['array_collection']['manager_registry']));
+        }
+
         if (class_exists(SymfonyUidHandler::class) && class_exists(AbstractUid::class)) {
             $container->getDefinition('jms_serializer.symfony_uid_handler')
                 ->replaceArgument(0, $config['handlers']['symfony_uid']['default_format'])

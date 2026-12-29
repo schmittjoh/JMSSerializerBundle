@@ -98,6 +98,7 @@ final class Configuration implements ConfigurationInterface
                         ->addDefaultsIfNotSet()
                         ->children()
                             ->booleanNode('initialize_excluded')->defaultFalse()->end()
+                            ->scalarNode('manager_registry')->cannotBeEmpty()->end()
                         ->end()
                     ->end()
                     ->arrayNode('symfony_uid')

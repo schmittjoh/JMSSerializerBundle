@@ -206,6 +206,9 @@ values:
                     default_timezone: "UTC" # defaults to whatever timezone set in php.ini or via date_default_timezone_set
                 array_collection:
                     initialize_excluded: false
+                    # Set the registry service ID to update existing Doctrine ORM
+                    # persistent collections during deserialization.
+                    # manager_registry: doctrine
                 symfony_uid:
                     default_format: "canonical"
                     cdata: true
