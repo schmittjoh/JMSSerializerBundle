@@ -223,6 +223,18 @@ class JMSSerializerExtensionTest extends TestCase
         return false;
     }
 
+    public function testArrayCollectionManagerRegistry(): void
+    {
+        $config = ['handlers' => ['array_collection' => ['manager_registry' => 'doctrine']]];
+        $container = $this->getContainerForConfig([$config], static function (ContainerBuilder $container) {
+            $container->getDefinition('doctrine')->setPublic(true);
+            $container->getDefinition('jms_serializer.array_collection_handler')->setPublic(true);
+        });
+
+        $handler = $container->getDefinition('jms_serializer.array_collection_handler');
+        $this->assertSame('doctrine', (string) $handler->getArgument(1));
+    }
+
     public function testLoad()
     {
         $container = $this->getContainerForConfig([[]], static function (ContainerBuilder $container) {
@@ -245,6 +257,7 @@ class JMSSerializerExtensionTest extends TestCase
         $this->assertTrue($container->has('JMS\Serializer\ContextFactory\DeserializationContextFactoryInterface'), 'Alias should be defined to allow autowiring');
 
         $this->assertFalse($container->getDefinition('jms_serializer.array_collection_handler')->getArgument(0));
+        $this->assertArrayNotHasKey(1, $container->getDefinition('jms_serializer.array_collection_handler')->getArguments());
 
         // the logic is inverted because arg 0 on doctrine_proxy_subscriber is $skipVirtualTypeInit = false
         $this->assertTrue($container->getDefinition('jms_serializer.doctrine_proxy_subscriber')->getArgument(0));
